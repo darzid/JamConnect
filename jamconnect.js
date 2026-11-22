@@ -1140,6 +1140,10 @@ class JamConnector {
     // Re-align if phase drift exceeds timing.heartbeatDriftSec
     if (drift > this.timing.heartbeatDriftSec) {
       this.Tone.Transport.ticks = expectedTicks;
+      this.logger.log(`Adjusted drift: ${drift}`);
+    }
+    else if (drift != 0) {
+      this.logger.log(`Ignored drift: ${drift}, below threshold: ${this.timing.heartbeatDriftSec}`);
     }
   }
 
