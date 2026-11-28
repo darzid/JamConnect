@@ -35,6 +35,7 @@ jobs:
         run: |
           mkdir -p _site
           cp jamconnect.js _site
+          cp jamconnect.ts _site
           
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
