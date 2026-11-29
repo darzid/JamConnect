@@ -290,6 +290,41 @@ export interface JamMessage {
   [key: string]: unknown;
 }
 
+export interface AuthenticationHelloMessage implements JamMessage {
+  authToken: string;
+}
+
+export interface AuthenticationOkMessage implements JamMessage {
+  permissions: Partial<JamPermissions>;
+  transportState: string;
+}
+
+export interface PingMessage implements JamMessage {
+  hostSendTime: number;
+}
+
+export interface PongMessage implements JamMessage {
+  hostSendTime: number;
+  guestReceiveTime: number;
+}
+
+export interface ClockSyncMessage implements JamMessage {
+  rtt:! number;
+  timeOffset: number;
+}
+
+export interface PeerListMessage implements JamMessage {
+  peers: JamPeerSummary[];
+}
+
+export interface PermissionsUpdateMessage implements JamMessage {
+  permissions: Partial<JamPermissions>;
+}
+
+export interface TransportStateMessage implements JamMessage {
+  state: string;
+}
+
 export interface JamConnectClientState {
   userRole: JamConnectUserRole | null;
   canInvite: boolean;
@@ -1835,20 +1870,7 @@ export class JamConnector {
   ): void {
     if (this.isApplyingRemoteUpdate) return;
 
-    this._paramChangeBuffer.delete(param); // keep insertion order = order of the latest change
-    this._paramChangeBuffer.set(param, { param, value, normalizedValue });
-    if (this._paramFlushTimer) {
-      this.logger.log('sendDeviceParameterChange: buffered change');
-      return;
-    }
-    if (this.timing.paramBufferMs > 0) {
-      this._paramFlushTimer = setTimeout(
-        () => this._flushParameterChanges(),
-        this.timing.paramBufferMs
-      );
-    } else {
-      this._flushParameterChanges();
-    }
+    this.broadcast({ type: 'DEVICE_PARAMETER_CHANGE', appName: this.appName, param: { param, value, normalizedValue}});
   }
 
   private _flushParameterChanges(): void {
@@ -1856,8 +1878,10 @@ export class JamConnector {
       clearTimeout(this._paramFlushTimer);
       this._paramFlushTimer = null;
     }
+    console.log("test1")
     const changes = [...this._paramChangeBuffer.values()];
     this._paramChangeBuffer.clear();
+    console.log("test2")
     if (changes.length === 1) {
       this.logger.log(
         'sendDeviceParameterChange, param=' + changes[0].param,
