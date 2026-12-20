@@ -37,6 +37,12 @@ jobs:
           cp jamconnect.js _site
           cp jamconnect.ts _site
           
+          mkdir -p _site/demo/ts
+          cp ./demo/ts/* _site/demo/ts
+          
+          mkdir -p _site/demo/js
+          cp ./demo/js/* _site/demo/js
+          
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
