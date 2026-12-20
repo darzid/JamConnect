@@ -1,5 +1,5 @@
 import { Logger } from './log';
-import { JamConnector, JamConnectClient } from './jamconnect';
+import { JamConnector, JamConnectClient } from '../../jamconnect.ts';
 
 let jc = new JamConnector("test", Tone, {enableLogging: true});
 jc.playNote("tb303", "C3", 1, "16n", 0);
