@@ -11,6 +11,20 @@
 
 <body>
   <div id="jamconnect"></div>
+  <br>
+  Log:
+  <div id="logDiv" style="border: 1pt solid black; background: #F0F0F9"></div>
+	<script>
+		const logDiv = document.getElementById("logDiv");
+		
+		const originalLog = console.log;
+	
+		console.log = function (...args) {
+		  // Add custom handling here
+		  originalLog.apply(console, args);
+		  logDiv.innerHTML += `${args}<br>`;
+		};
+	</script>
   <script src="config.js"></script>
 </body>
 

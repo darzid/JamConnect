@@ -5,13 +5,27 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title></title>
-	 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/15.1.22/Tone.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/15.1.22/Tone.js"></script>
 	<script src="../../jamconnect.js"></script>
 </head>
 
 <body>
+
   <div id="jamconnect"></div>
+  <br>
+  Log:
+  <div id="logDiv" style="border: 1pt solid black; background: #F0F0F9"></div>
 	<script>
+		const logDiv = document.getElementById("logDiv");
+		
+		const originalLog = console.log;
+	
+		console.log = function (...args) {
+		  // Add custom handling here
+		  originalLog.apply(console, args);
+		  logDiv.innerHTML += `${args}<br>`;
+		};
+
 		let jc = new JamConnector("test", Tone, {enableLogging: true});
 		jc.playNote("tb303", "C3", 1, "16n", 0);
 		console.log("note played");
